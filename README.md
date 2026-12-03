@@ -13,6 +13,7 @@
 <a href="docs/privacy.md"><img src="https://img.shields.io/badge/telemetry-none-0B0D12?labelColor=FFD60A" alt="No telemetry"></a>
 <a href="docs/tools.md"><img src="https://img.shields.io/badge/MCP-connector-black" alt="Includes an MCP connector for AI apps"></a>
 <a href="docs/benchmarks.md"><img src="https://img.shields.io/badge/search-about%2011%20ms-0B0D12?labelColor=9B8CFF" alt="About 11 ms per search on the author's notes"></a>
+<a href="https://glama.ai/mcp/servers/Phygital-Brain/phygital-engram"><img src="https://glama.ai/mcp/servers/Phygital-Brain/phygital-engram/badges/score.svg" alt="Phygital-Brain/phygital-engram MCP server"></a>
 </p>
 <p align="center">
 <a href="https://github.com/Phygital-Brain/phygital-engram/actions/workflows/tests.yml"><img src="https://github.com/Phygital-Brain/phygital-engram/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
