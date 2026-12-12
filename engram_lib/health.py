@@ -57,7 +57,7 @@ def check(cfg):
 
     # vault
     vault = cfg["vault"]
-    if not vault.is_dir() or not (vault / "CLAUDE.md").exists():
+    if not vault.is_dir() or not ((vault / "AGENTS.md").exists() or (vault / "CLAUDE.md").exists()):
         add("Vault", "FAIL", "folder not found or not synced", "Check the folder path in ENGRAM_VAULT and that your sync app is running")
     else:
         pats, on_disk, newest = read_ignore(vault), 0, 0

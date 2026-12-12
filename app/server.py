@@ -54,7 +54,7 @@ def examples(cfg, n=6):
     skip_types = tuple(cfg.get("type_weights", {})) or ("",)  # batches, logs, queues make poor examples
     rows = con.execute("SELECT c.heading, c.file_path FROM chunks c JOIN files f ON f.path = c.file_path "
                        "WHERE f.source='vault' AND f.shelf='main' AND f.hidden=0 "
-                       "AND c.file_path NOT LIKE '%CLAUDE.md' "
+                       "AND c.file_path NOT LIKE '%CLAUDE.md' AND c.file_path NOT LIKE '%AGENTS.md' "
                        f"AND lower(coalesce(c.type,'')) NOT IN ({','.join('?' * len(skip_types))}) "
                        "ORDER BY random() LIMIT 160", skip_types).fetchall()
     out, seen_q, seen_p = [], set(), set()

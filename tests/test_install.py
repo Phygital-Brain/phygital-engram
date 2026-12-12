@@ -16,7 +16,7 @@ class InstallerChecks(unittest.TestCase):
         self.tmp = Path(tempfile.mkdtemp())
         self.notes = self.tmp / "Notes"
         self.notes.mkdir()
-        (self.notes / "CLAUDE.md").write_text("")
+        (self.notes / "AGENTS.md").write_text("")
         (self.notes / "a.md").write_text("A note.\n")
 
     def tearDown(self):
@@ -31,11 +31,17 @@ class InstallerChecks(unittest.TestCase):
         self.assertNotEqual(p.returncode, 0)
         self.assertIn("where your notes are", p.stderr)
 
-    def test_notes_folder_must_have_claude_md(self):
-        (self.notes / "CLAUDE.md").unlink()
+    def test_notes_folder_must_have_agents_md(self):
+        (self.notes / "AGENTS.md").unlink()
         p = self.run_it(str(self.notes))
         self.assertNotEqual(p.returncode, 0)
-        self.assertIn("CLAUDE.md", p.stderr)
+        self.assertIn("AGENTS.md", p.stderr)
+
+    def test_claude_md_is_still_accepted(self):
+        (self.notes / "AGENTS.md").unlink()
+        (self.notes / "CLAUDE.md").write_text("")
+        p = self.run_it(str(self.notes))
+        self.assertNotIn("there is no file named", p.stderr)
 
     def test_data_folder_inside_notes_is_refused_and_nothing_is_created(self):
         before = sorted(p.name for p in self.notes.iterdir())

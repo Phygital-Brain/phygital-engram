@@ -199,7 +199,7 @@ These are the author's numbers on one set of private notes, so you cannot rerun 
 
 ## Install in one line
 
-You need a folder of Markdown notes with a file named `CLAUDE.md` at the top (it can be empty), and Python 3.11 or newer. The full list is in [What you need](#what-you-need).
+You need a folder of Markdown notes with a file named `AGENTS.md` (or `CLAUDE.md`) at the top (it can be empty), and Python 3.11 or newer. The full list is in [What you need](#what-you-need).
 
 **Claude Code, from your terminal.** Change `$HOME/Notes` to your notes folder:
 
@@ -257,7 +257,7 @@ Here is everything Phygital Engram needs, and nothing more.
 | You need | Why | For |
 |---|---|---|
 | **A folder of Markdown notes** (`.md` files) | That is what it searches. Obsidian, Phygital Memory and Phygital Brain folders all work | Everything |
-| **A file named `CLAUDE.md` at the top of that folder.** It can be empty | The search checks it before it indexes, so it never builds an index from a half-copied folder. [Phygital Brain](docs/with-phygital-brain.md) makes this file for you. Without it, indexing stops and nothing changes | Everything |
+| **A file named `AGENTS.md` (or `CLAUDE.md`) at the top of that folder.** It can be empty | The search checks it before it indexes, so it never builds an index from a half-copied folder. [Phygital Brain](docs/with-phygital-brain.md) makes this file for you. Without it, indexing stops and nothing changes | Everything |
 | **A second folder for the index, outside your notes** | It keeps its own files there, and refuses to run if that folder is inside your notes | Everything |
 | **Python 3.11 or newer** | The search uses only what comes with Python, so nothing else to install. Tried on Python 3.11, 3.13 and 3.15 | Everything |
 | **An AI app that uses MCP** (Claude Code, Claude Desktop, Codex and others) | So your agent can search for you. You can also use it from the terminal without one | The AI connector |

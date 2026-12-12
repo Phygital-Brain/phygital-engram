@@ -37,7 +37,7 @@ python3 -c 'import sys; sys.exit(0 if sys.version_info >= (3, 11) else 1)' \
 # 2. your notes
 [ -d "$NOTES" ] || stop "the notes folder $NOTES does not exist."
 NOTES="$(cd "$NOTES" && pwd)"
-[ -f "$NOTES/CLAUDE.md" ] || stop "there is no file named CLAUDE.md at the top of $NOTES. Phygital Engram needs it to know the folder is your notes and fully copied. It can be an empty file. Phygital Brain makes one for you. Create it, then run this again."
+[ -f "$NOTES/AGENTS.md" ] || [ -f "$NOTES/CLAUDE.md" ] || stop "there is no file named AGENTS.md (or CLAUDE.md) at the top of $NOTES. Phygital Engram needs it to know the folder is your notes and fully copied. It can be an empty file. Phygital Brain makes one for you. Create it, then run this again."
 # the data folder must be outside your notes: check this BEFORE creating anything
 INSIDE="$(python3 - "$NOTES" "$DATA" <<'PY'
 import os, sys

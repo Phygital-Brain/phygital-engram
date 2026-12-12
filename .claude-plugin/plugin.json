@@ -32,7 +32,7 @@
     "notes_folder": {
       "type": "directory",
       "title": "Your notes folder",
-      "description": "The folder of Markdown notes to search. Phygital Engram only reads it, and it needs a file named CLAUDE.md at the top (it can be empty).",
+      "description": "The folder of Markdown notes to search. Phygital Engram only reads it, and it needs a file named AGENTS.md (or CLAUDE.md) at the top (it can be empty).",
       "required": true
     },
     "data_folder": {

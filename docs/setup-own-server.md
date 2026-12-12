@@ -144,7 +144,7 @@ Stop: `docker compose down`. Remove everything, including the index and keys: `d
 
 - **`/health` does not open.** The domain does not point at the server yet, or ports 80 and 443 are closed in the firewall. Check Caddy: `docker compose logs caddy`.
 - **The container stops at once.** Read why: `docker compose logs app`. It refuses to start with no passphrase, with a passphrase under 8 characters, or with a `PUBLIC_URL` that is not `https://`.
-- **"Nothing changed" in the logs.** The notes folder is empty, or it has no `CLAUDE.md` file at the top. The search uses that file to check that your notes are fully copied. See [troubleshooting.md](troubleshooting.md).
+- **"Nothing changed" in the logs.** The notes folder is empty, or it has no `AGENTS.md` (or `CLAUDE.md`) file at the top. The search uses that file to check that your notes are fully copied. See [troubleshooting.md](troubleshooting.md).
 - **Your AI app says it cannot log in.** The app's address may not be allowed. Add its host to `ALLOWED_REDIRECT_HOSTS`.
 - **Too many wrong tries.** Five wrong passphrases from one address pause that address for 15 minutes.
 

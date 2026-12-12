@@ -8,7 +8,7 @@ Try Phygital Engram on your own notes, free, with nothing sent anywhere. It take
 ## Before you start
 
 - **A folder of Markdown notes** on your computer. A copy is fine, and safer for a first try.
-- **A file named `CLAUDE.md` at the top of that folder.** It can be empty. The search checks for it before it indexes, so it never builds an index from a half-copied folder. Phygital Brain makes this file for you. If your folder has none, create an empty one. Without it, indexing stops and nothing changes.
+- **A file named `AGENTS.md` (or `CLAUDE.md`) at the top of that folder.** It can be empty. The search checks for it before it indexes, so it never builds an index from a half-copied folder. Phygital Brain makes this file for you. If your folder has none, create an empty one. Without it, indexing stops and nothing changes.
 - **A second folder for the index, outside your notes.** It refuses to run if that folder is inside your notes.
 - **Python.** It needs Python 3.11 or newer. The sample test gives the same result on Python 3.11, 3.13 and 3.15. The Mac that ships with Python 3.9 is too old: install a newer one from python.org. Check yours:
 

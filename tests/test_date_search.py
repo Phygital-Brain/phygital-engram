@@ -67,7 +67,7 @@ class DateBoost(unittest.TestCase):
         cls.tmp = tempfile.TemporaryDirectory()
         notes = Path(cls.tmp.name) / "notes"
         (notes / "Projects").mkdir(parents=True)
-        (notes / "CLAUDE.md").write_text("Test notes.\n")  # the engine needs this file at the top
+        (notes / "AGENTS.md").write_text("Test notes.\n")  # the engine needs this file at the top
         today = dt.date.today()
         first = today.replace(day=1)
         last_month = (first - dt.timedelta(days=1)).replace(day=10)

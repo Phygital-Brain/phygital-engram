@@ -282,8 +282,8 @@ def ingest_vault(con, cfg, redact, stats):
             status = meta.get("status", "").lower()
             until = to_ts(meta.get("valid_until"))
             hidden = int(status in cfg["hide_status"] or (until is not None and until < today))
-            # the folder's own guide (CLAUDE.md, README.md) is a rule file, not a chat
-            is_chat = rel.startswith(cfg["conversations"]["path"]) and name not in ("CLAUDE.md", "README.md")
+            # the folder's own guide (AGENTS.md, CLAUDE.md, README.md) is a rule file, not a chat
+            is_chat = rel.startswith(cfg["conversations"]["path"]) and name not in ("AGENTS.md", "CLAUDE.md", "README.md")
             # chats: weight, age steps and fading are worked out at search time (they change as days pass)
             fw = 1.0 if is_chat else (path_weight(rel, cfg) * cfg["status_weights"].get(status, 1.0)
                                       * cfg.get("type_weights", {}).get(meta.get("type", "").lower(), 1.0))
@@ -403,7 +403,7 @@ def ingest_private(cfg, redact, stats):
 # ---------- entry point ----------
 
 def run(cfg, rebuild=False):
-    if not cfg["vault"].is_dir() or not (cfg["vault"] / "CLAUDE.md").exists():
+    if not cfg["vault"].is_dir() or not ((cfg["vault"] / "AGENTS.md").exists() or (cfg["vault"] / "CLAUDE.md").exists()):
         raise SystemExit(f"Vault not found or not synced: {cfg['vault']}. Nothing changed.")
     cfg["db"].parent.mkdir(parents=True, exist_ok=True)
     with index_lock(cfg):
