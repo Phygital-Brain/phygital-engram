@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.3.2 (2026-12-22)
 
 - A question with an impossible year, like "in May 0000", no longer stops the search.
 
