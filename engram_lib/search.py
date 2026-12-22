@@ -80,7 +80,7 @@ def date_range(q, today=None):
         m = re.search(pat, low)
         if m:
             return f(m), (q[:m.start()] + " " + q[m.end():]).strip()
-    m = re.search(r"\b(?:in|during|from|on)? ?(" + "|".join(MONTHS) + r")(?: (\d{4}))?\b", low)
+    m = re.search(r"\b(?:in|during|from|on)? ?(" + "|".join(MONTHS) + r")(?: ((?:19|20)\d{2}))?\b", low)
     if m and (m.group(2) or re.search(r"\b(in|during|from|on) " + m.group(1), low)):
         mo = MONTHS[m.group(1)]
         y = int(m.group(2)) if m.group(2) else (d.year if mo <= d.month else d.year - 1)

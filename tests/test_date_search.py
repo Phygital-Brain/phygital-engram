@@ -53,6 +53,10 @@ class DateRange(unittest.TestCase):
         self.assertEqual(days("I may need a march"), (None, "I may need a march"))
         self.assertEqual(days("cover drafts"), (None, "cover drafts"))
 
+    def test_impossible_years_do_not_stop_the_search(self):
+        self.assertEqual(days("in May 0000")[1], "0000")
+        self.assertEqual(days("in December 9999")[1], "9999")
+
     def test_time_phrase_leaves_the_question(self):
         self.assertEqual(days("pitch drafts last week")[1], "pitch drafts")
         self.assertEqual(days("pitch in September")[1], "pitch")
