@@ -132,4 +132,3 @@ When a person asks you to set Phygital Engram up for them:
 - Checks on Windows and Linux.
 - Sourced facts: return the single line that answers, with its note, heading and date.
 - A small built-in model for meaning search, only if it stays fast.
-- Test questions and a made-up sample notes folder that other people can run.
